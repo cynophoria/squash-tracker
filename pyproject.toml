@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "squash-tracker"
+version = "0.1.0"
+description = "Detect squash players, estimate pose skeletons, and track squash ball motion in video."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "opencv-python>=4.8",
+    "ultralytics>=8.2",
+]
+
+[project.scripts]
+squash-analyze = "squash_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
